@@ -35,7 +35,8 @@ export function ReminderFormDialog() {
         {
           onSuccess: () => {
             toast.success("Reminder updated");
-            queryClient.invalidateQueries({ queryKey: ["reminders"] });
+            // Forces all active screen data to refresh
+            queryClient.invalidateQueries();
             closeForm();
           },
           onError: () => toast.error("Couldn't save — will retry when you're back online"),
@@ -45,7 +46,8 @@ export function ReminderFormDialog() {
       createReminder.mutate(values, {
         onSuccess: () => {
           toast.success("Reminder created");
-          queryClient.invalidateQueries({ queryKey: ["reminders"] });
+          // Forces all active screen data to refresh
+          queryClient.invalidateQueries();
           closeForm();
         },
         onError: () => toast.error("Couldn't save — will retry when you're back online"),
@@ -58,7 +60,8 @@ export function ReminderFormDialog() {
     deleteReminder.mutate(editingReminderId, {
       onSuccess: () => {
         toast.success("Reminder deleted");
-        queryClient.invalidateQueries({ queryKey: ["reminders"] });
+        // Forces all active screen data to refresh
+        queryClient.invalidateQueries();
         setConfirmDeleteOpen(false);
         closeForm();
       },
