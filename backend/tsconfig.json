@@ -7,8 +7,8 @@
     "types": ["node"],
     "lib": ["ES2022"],
 
-    "rootDir": ".",
-    "outDir": "dist",
+    "rootDir": "./src",
+    "outDir": "./dist",
 
     "strict": true,
     "esModuleInterop": true,
@@ -19,8 +19,7 @@
   },
 
   "include": [
-    "src",
-    "prisma"
+    "src"
   ],
 
   "exclude": [
