@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
+import { useQueryClient } from "@tanstack/react-query";
 import { Dialog } from "@/shared/ui/dialog";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { ReminderForm } from "@/features/reminder-crud/ui/reminder-form";
@@ -18,6 +19,7 @@ import { toast } from "@/shared/ui/toast-store";
 export function ReminderFormDialog() {
   const { isFormOpen, editingReminderId, closeForm } = useUIStore();
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const queryClient = useQueryClient();
 
   const { data: existing, isLoading: loadingExisting } = useReminder(editingReminderId);
   const createReminder = useCreateReminder();
@@ -33,6 +35,7 @@ export function ReminderFormDialog() {
         {
           onSuccess: () => {
             toast.success("Reminder updated");
+            queryClient.invalidateQueries({ queryKey: ["reminders"] });
             closeForm();
           },
           onError: () => toast.error("Couldn't save — will retry when you're back online"),
@@ -42,6 +45,7 @@ export function ReminderFormDialog() {
       createReminder.mutate(values, {
         onSuccess: () => {
           toast.success("Reminder created");
+          queryClient.invalidateQueries({ queryKey: ["reminders"] });
           closeForm();
         },
         onError: () => toast.error("Couldn't save — will retry when you're back online"),
@@ -54,6 +58,7 @@ export function ReminderFormDialog() {
     deleteReminder.mutate(editingReminderId, {
       onSuccess: () => {
         toast.success("Reminder deleted");
+        queryClient.invalidateQueries({ queryKey: ["reminders"] });
         setConfirmDeleteOpen(false);
         closeForm();
       },
